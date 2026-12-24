@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Конструктор коробок для біт</title>
+<title>Генератор боксів</title>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-20YWHMERD9"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-20YWHMERD9');</script>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
@@ -22,7 +22,7 @@
 :root[data-theme=dark]{--bg:#141715;--card:#1d211f;--ink:#e8ece9;--mut:#98a29b;--line:#343a36;--acc:#3ecf98;--warn:#ffc46b;--warnbg:#3a2c14;color-scheme:dark}
 :root[data-theme=light]{color-scheme:light}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,sans-serif}
-header{padding:12px 16px}header a{color:var(--acc);text-decoration:none}#tgNote{margin:8px 0;background:var(--warnbg);color:var(--warn);border-radius:8px;padding:8px 12px}h1{margin:0;font-size:18px}header p{margin:2px 0 0;color:var(--mut)}
+header{padding:12px 16px}header a{color:var(--acc);text-decoration:none}h1{margin:0;font-size:18px}header p{margin:2px 0 0;color:var(--mut)}
 main{display:grid;grid-template-columns:340px 1fr;gap:12px;padding:0 12px 16px;align-items:start}
 @media(max-width:820px){main{grid-template-columns:1fr}main>.stack:last-child{order:-1}}
 section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;min-width:0}
@@ -54,8 +54,7 @@ details.sec[open]{padding-bottom:12px}
 </head>
 <body>
 <header><a href="../../index.html#lib" id="back">‹ Усі генератори</a>
-<div id="tgNote" hidden>У Telegram файл зберігається через меню «Поділитися». Якщо воно не з’являється: <button id="openOut">Відкрити в браузері</button></div>
-<h1>Конструктор коробок для біт</h1><p>Додавайте елементи кнопкою «+», розставляйте їх на плані, завантажуйте деталі для друку.</p></header>
+<h1>Генератор боксів</h1><p>Додавайте елементи кнопкою «+», розставляйте їх на плані, завантажуйте деталі для друку.</p></header>
 <main>
 <div class="stack">
   <details class="sec"><summary>Коробка</summary><div class="grid" id="boxForm"></div>
@@ -90,6 +89,6 @@ details.sec[open]{padding-bottom:12px}
   tg.BackButton.onClick(() => { location.href = document.getElementById('back').href; });
 })();
 </script>
-<script type="module" src="app.js?v=2"></script>
+<script type="module" src="app.js?v=3"></script>
 </body>
 </html>
