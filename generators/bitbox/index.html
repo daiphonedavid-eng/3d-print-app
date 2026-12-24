@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Конструктор коробок для біт</title>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-20YWHMERD9"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-20YWHMERD9');</script>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script>
+// тема як на головній сторінці: Telegram, потім збережений вибір, потім система
+(() => {
+  const tg = window.Telegram?.WebApp;
+  let theme = tg?.initData ? tg.colorScheme : null;
+  try { theme = theme || localStorage.getItem('theme'); } catch {}
+  if (theme === 'dark' || theme === 'light') document.documentElement.dataset.theme = theme;
+})();
+</script>
+<style>
+:root{--bg:#eef0ec;--card:#fff;--ink:#1d2320;--mut:#667069;--line:#d3d8d1;--acc:#0b7a55;--warn:#9a5200;--warnbg:#fff2dc;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141715;--card:#1d211f;--ink:#e8ece9;--mut:#98a29b;--line:#343a36;--acc:#3ecf98;--warn:#ffc46b;--warnbg:#3a2c14;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#141715;--card:#1d211f;--ink:#e8ece9;--mut:#98a29b;--line:#343a36;--acc:#3ecf98;--warn:#ffc46b;--warnbg:#3a2c14;color-scheme:dark}
+:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,sans-serif}
+header{padding:12px 16px}header a{color:var(--acc);text-decoration:none}#tgNote{margin:8px 0;background:var(--warnbg);color:var(--warn);border-radius:8px;padding:8px 12px}h1{margin:0;font-size:18px}header p{margin:2px 0 0;color:var(--mut)}
+main{display:grid;grid-template-columns:340px 1fr;gap:12px;padding:0 12px 16px;align-items:start}
+@media(max-width:820px){main{grid-template-columns:1fr}main>.stack:last-child{order:-1}}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;min-width:0}
+h2{font-size:13px;margin:0 0 8px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+label{display:flex;flex-direction:column;font-size:12px;color:var(--mut);gap:2px}
+input,select,textarea,button{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 8px;width:100%;min-width:0}
+input[type=checkbox]{width:auto}button{cursor:pointer;width:auto}button:hover{border-color:var(--acc)}button:disabled{opacity:.5;cursor:default}
+button.on{background:var(--acc);color:var(--card);border-color:var(--acc)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.full{grid-column:1/-1}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chk{flex-direction:row;align-items:center;gap:8px;color:var(--ink)}
+.stack{display:flex;flex-direction:column;gap:12px;min-width:0}
+#plan{width:100%;max-height:460px;touch-action:none;display:block}
+#view{height:420px;border-radius:8px;overflow:hidden;position:relative}#view canvas{display:block}
+#warn{background:var(--warnbg);color:var(--warn);border-radius:8px;padding:8px 12px;margin-top:8px}#warn:empty{display:none}
+#status{color:var(--mut);font-size:12px}
+table{width:100%;border-collapse:collapse}td{padding:6px 4px;border-top:1px solid var(--line);vertical-align:middle}td:last-child{text-align:right;white-space:nowrap}
+.hint{color:var(--mut);font-size:12px;margin:6px 0 0}
+details.sec{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0 12px;min-width:0}
+details.sec>summary{cursor:pointer;padding:11px 0;font-weight:600}
+details.sec[open]{padding-bottom:12px}
+.menu{position:relative;width:max-content}
+.menu>summary{list-style:none;cursor:pointer;width:40px;height:40px;border-radius:50%;background:var(--acc);color:var(--card);font-size:28px;line-height:37px;text-align:center}
+.menu>summary::-webkit-details-marker{display:none}
+.menu>div{position:absolute;z-index:5;top:46px;left:0;width:240px;max-height:70vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px;box-shadow:0 8px 24px #0004;display:flex;flex-direction:column;gap:4px}
+#addList{display:flex;flex-direction:column;gap:4px}#addList button{width:100%;text-align:left}
+#plan:focus{outline:1px solid var(--acc);border-radius:6px}
+</style>
+</head>
+<body>
+<header><a href="../../index.html#lib" id="back">‹ Усі генератори</a>
+<div id="tgNote" hidden>У Telegram файли можуть не зберігатися. <button id="openOut">Відкрити в браузері</button></div>
+<h1>Конструктор коробок для біт</h1><p>Додавайте елементи кнопкою «+», розставляйте їх на плані, завантажуйте деталі для друку.</p></header>
+<main>
+<div class="stack">
+  <details class="sec"><summary>Коробка</summary><div class="grid" id="boxForm"></div>
+    <div class="row" style="margin-top:8px"><button id="fit">Підігнати розмір під зони</button></div></details>
+  <details class="sec"><summary>Закривання</summary><div class="row" id="closures"></div><div class="grid" id="closureForm" style="margin-top:8px"></div><p class="hint" id="closureHint"></p></details>
+  <details class="sec" id="zoneBox"><summary id="zoneTitle">Вибраний елемент</summary><div class="grid" id="zoneForm"></div>
+    <div class="row" id="zoneActions" style="margin-top:8px"><button id="dup">Дублювати</button><button id="all">Вибрати всі такі</button><button id="del">Видалити</button></div></details>
+  <details class="sec"><summary>Напис на кришці</summary><div class="grid" id="textForm"></div></details>
+  <details class="sec"><summary>Проєкт</summary><div class="row"><button id="save">Зберегти у файл</button><button id="reset">Почати з вихідної коробки</button></div>
+    <label style="margin-top:8px">Відкрити збережений проєкт (.json)<input type="file" id="load" accept=".json,application/json"></label></details>
+  <details class="sec"><summary>Експорт STL / 3MF</summary><table id="parts"></table><p class="hint" id="exportHint"></p></details>
+</div>
+<div class="stack">
+  <section><h2>План коробки (вигляд зверху)</h2>
+    <details class="menu" id="addMenu"><summary aria-label="Додати елемент" title="Додати елемент">+</summary>
+      <div><label>Скільки додати<input type="number" id="qty" value="1" min="1" max="100" inputmode="numeric"></label><div id="addList"></div></div></details>
+    <svg id="plan" tabindex="0" role="img" aria-label="План коробки"></svg>
+    <p class="hint">Перетягуйте елементи. Рамкою по вільному місцю (або Shift + клік) вибирається кілька. Стрілки зсувають на 0,5 мм. Низ плану — передня стінка.</p>
+    <div id="warn"></div>
+  </section>
+  <section><h2>3D-перегляд</h2>
+    <div class="row" id="modes"></div>
+    <div id="view"></div><div id="status">Завантаження…</div></section>
+</div>
+</main>
+<script>
+(() => {
+  const tg = window.Telegram?.WebApp;
+  if (!tg?.initData) return;
+  tg.ready(); tg.expand();
+  tg.BackButton.show();
+  tg.BackButton.onClick(() => { location.href = document.getElementById('back').href; });
+  document.getElementById('tgNote').hidden = false;
+  document.getElementById('openOut').onclick = () => tg.openLink(location.origin + location.pathname);
+})();
+</script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
