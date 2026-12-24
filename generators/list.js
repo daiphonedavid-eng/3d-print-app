@@ -3,7 +3,7 @@
 window.GENERATORS = [
   {
     icon: '🧰',
-    name: 'Коробка для біт',
+    name: 'Генератор боксів',
     desc: 'Біти, свердла, відрізні диски та метизи. Експорт STL і 3MF.',
     url: 'generators/bitbox/index.html'
   }

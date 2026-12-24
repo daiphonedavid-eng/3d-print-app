@@ -456,7 +456,6 @@ function changed() {
   if (!builder) return;
   exportButtons().forEach(b => b.disabled = true);
   $('status').textContent = 'Будую модель…';
-  updateOutsideLink();
   clearTimeout(timer);
   timer = setTimeout(rebuild, 350);
 }
@@ -486,27 +485,9 @@ const telegramSaver = {
       try { await navigator.share({ files: [file] }); return; }
       catch (e) { if (e.name === 'AbortError') throw { code: 'declined' }; }
     }
-    throw { message: 'Telegram не дає зберегти файл. Натисніть «Відкрити в браузері» вгорі сторінки.' };
+    throw { message: 'цей пристрій не підтримує передачу файлу з Telegram.' };
   },
 };
-
-// проєкт у посиланні, щоб він перейшов із Telegram у браузер
-let outsideLink = location.origin + location.pathname;
-async function pipe(bytes, stream) { return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(stream)).arrayBuffer()); }
-async function updateOutsideLink() {
-  if (!inTelegram || !window.CompressionStream) return;
-  const packed = await pipe(new TextEncoder().encode(JSON.stringify(cfg)), new CompressionStream('deflate-raw'));
-  outsideLink = location.origin + location.pathname + '#p=' + btoa(String.fromCharCode(...packed)).replace(/\+/g, '-').replace(/\//g, '_');
-}
-async function projectFromLink() {
-  if (!location.hash.startsWith('#p=')) return null;
-  try {
-    const bin = atob(location.hash.slice(3).replace(/-/g, '+').replace(/_/g, '/'));
-    const json = await pipe(Uint8Array.from(bin, c => c.charCodeAt(0)), new DecompressionStream('deflate-raw'));
-    history.replaceState(null, '', location.pathname);
-    return JSON.parse(new TextDecoder().decode(json));
-  } catch { return null; }
-}
 
 // звичайне завантаження на власному сайті
 const browserSaver = {
@@ -556,10 +537,6 @@ async function boot() {
   if (window.claude?.use) { // сторінка на claude.ai
     window.claude.use('downloads').then(d => setSaver(d, 'Завантаження файлів тут недоступне.'));
   } else setSaver(inTelegram ? telegramSaver : browserSaver);
-  if (inTelegram) {
-    $('tgNote').hidden = false;
-    $('openOut').onclick = () => tg.openLink(outsideLink);
-  }
   try {
     const wasm = await Module({ wasmBinary: Uint8Array.from(atob(wasmB64), c => c.charCodeAt(0)) });
     wasm.setup();
@@ -570,6 +547,4 @@ async function boot() {
     $('status').textContent = 'Не вдалося запустити геометричний модуль у цьому браузері.';
   }
 }
-const linked = await projectFromLink();
-if (linked) start({ cfg: linked });
-else window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data);
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data);
