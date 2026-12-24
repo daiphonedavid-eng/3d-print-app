@@ -54,7 +54,7 @@ details.sec[open]{padding-bottom:12px}
 </head>
 <body>
 <header><a href="../../index.html#lib" id="back">‹ Усі генератори</a>
-<div id="tgNote" hidden>У Telegram файли можуть не зберігатися. <button id="openOut">Відкрити в браузері</button></div>
+<div id="tgNote" hidden>У Telegram файл зберігається через меню «Поділитися». Якщо воно не з’являється: <button id="openOut">Відкрити в браузері</button></div>
 <h1>Конструктор коробок для біт</h1><p>Додавайте елементи кнопкою «+», розставляйте їх на плані, завантажуйте деталі для друку.</p></header>
 <main>
 <div class="stack">
@@ -88,10 +88,8 @@ details.sec[open]{padding-bottom:12px}
   tg.ready(); tg.expand();
   tg.BackButton.show();
   tg.BackButton.onClick(() => { location.href = document.getElementById('back').href; });
-  document.getElementById('tgNote').hidden = false;
-  document.getElementById('openOut').onclick = () => tg.openLink(location.origin + location.pathname);
 })();
 </script>
-<script type="module" src="app.js"></script>
+<script type="module" src="app.js?v=2"></script>
 </body>
 </html>
